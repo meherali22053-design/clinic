@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Leaf Dental — Trusted Dental Care in Austin, Texas</title>
+<meta name="description" content="Green Leaf Dental in Austin, Texas offers general checkups, teeth cleaning, whitening, fillings, and emergency dental care. Book your appointment today.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:130px 0 100px;
+    text-align:center;
+    color:#fff;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    background-image:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1800&q=80&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    animation:kenburns 24s ease-in-out infinite alternate;
+    z-index:0;
+  }
+  .hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, rgba(15,32,39,0.93) 0%, rgba(15,32,39,0.78) 45%, rgba(10,20,25,0.9) 100%);
+    z-index:1;
+  }
+  .hero-shape{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(46px);
+    opacity:0.32;
+    z-index:1;
+    animation:float 9s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .shape-1{ width:260px; height:260px; background:var(--accent); top:-70px; left:-60px; }
+  .shape-2{ width:220px; height:220px; background:var(--gold); bottom:-50px; right:-40px; animation-delay:1.4s; }
+  .hero-content{ position:relative; z-index:2; }
+  @keyframes kenburns{ from{ transform:scale(1); } to{ transform:scale(1.1); } }
+  @keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-22px); } }
+
+  .hero .eyebrow{
+    display:inline-block;
+    color:var(--gold);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .hero h1{
+    font-size:44px;
+    margin:0 0 16px;
+    font-weight:800;
+  }
+  .hero p.tagline{
+    font-size:18px;
+    color:#cfe3e0;
+    max-width:520px;
+    margin:0 auto 34px;
+  }
+  .hero .hero-actions{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    color:#cfe3e0;
+    opacity:.85;
+    animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translate(-50%,0);} 50%{ transform:translate(-50%,6px);} }
+
+  @media (max-width:600px){
+    .hero{ padding:88px 0 64px; }
+    .hero h1{ font-size:32px; }
+    .hero p.tagline{ font-size:15.5px; }
+    .hero .eyebrow{ font-size:12px; }
+    .hero .hero-actions{ flex-direction:column; align-items:stretch; }
+    .hero .hero-actions .btn{ text-align:center; }
+  }
+
+  /* ---------- Stats bar ---------- */
+  .stats-bar{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:34px 0 28px;
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:20px;
+    text-align:center;
+  }
+  .stat-number{
+    font-size:32px;
+    font-weight:800;
+    color:var(--accent-dark);
+  }
+  .stat-label{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:22px;
+  }
+  .service-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px 24px;
+    text-align:center;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 32px rgba(15,32,39,0.1);
+  }
+  .service-card .icon{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#e7f5f3;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 16px;
+    transition:transform .3s ease, background .3s ease;
+  }
+  .service-card:hover .icon{
+    transform:scale(1.12) rotate(-6deg);
+    background:var(--accent);
+    color:#fff;
+  }
+  .service-card h3{
+    font-size:16.5px;
+    margin:0 0 8px;
+    color:var(--dark);
+  }
+  .service-card p{
+    font-size:13.5px;
+    color:var(--muted);
+    margin:0;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:20px;
+  }
+  .gallery-item{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(15,32,39,0.1);
+  }
+  .gallery-item img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+    transition:transform .5s ease;
+  }
+  .gallery-item:hover img{ transform:scale(1.08); }
+  .gallery-caption{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding:16px 16px 12px;
+    background:linear-gradient(to top, rgba(15,32,39,0.88), transparent);
+    color:#fff;
+    font-size:13.5px;
+    font-weight:600;
+    transform:translateY(100%);
+    transition:transform .35s ease;
+  }
+  .gallery-item:hover .gallery-caption{ transform:translateY(0); }
+
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(9,18,22,0.94);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease;
+    z-index:10000;
+    padding:24px;
+  }
+  .lightbox.open{ opacity:1; visibility:visible; }
+  .lightbox img{
+    max-width:90vw;
+    max-height:85vh;
+    border-radius:10px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox-close{
+    position:absolute;
+    top:20px;
+    right:24px;
+    background:rgba(255,255,255,0.12);
+    border:none;
+    color:#fff;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+  }
+  .lightbox-close:hover{ background:rgba(255,255,255,0.24); }
+
+  /* ---------- About ---------- */
+  .about{ background:#fff; }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-photo{
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 24px 48px rgba(15,32,39,0.14);
+  }
+  .about-photo img{
+    width:100%;
+    height:100%;
+    min-height:280px;
+    object-fit:cover;
+    display:block;
+  }
+  .about-text{ text-align:left; }
+  .about-text .section-title,
+  .about-text .section-sub{
+    text-align:left;
+    margin-left:0;
+    margin-right:0;
+  }
+  .about-text p{
+    font-size:16.5px;
+    color:#3a4a47;
+    margin-bottom:16px;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:22px;
+  }
+  .testimonial-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .testimonial-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(15,32,39,0.08);
+  }
+  .testimonial-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .avatar{
+    width:38px;
+    height:38px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:700;
+  }
+  .testimonial-card .author{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--dark);
+  }
+  .testimonial-card .stars{ color:var(--gold); font-size:13px; margin-top:1px; }
+  .testimonial-card p.quote{
+    font-size:14.5px;
+    color:#3a4a47;
+    margin:0;
+    font-style:italic;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{ background:#fff; }
+  .contact-wrap{
+    max-width:640px;
+    margin:0 auto;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:36px;
+  }
+  .form-row{ margin-bottom:18px; }
+  .form-row label{
+    display:block;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--dark);
+    margin-bottom:6px;
+  }
+  .form-row input,
+  .form-row textarea{
+    width:100%;
+    padding:11px 14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-family:inherit;
+    font-size:14px;
+    background:#fff;
+    color:var(--text);
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .form-row input:focus,
+  .form-row textarea:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(13,148,136,0.15);
+  }
+  .form-row textarea{ resize:vertical; min-height:100px; }
+  .contact-submit{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:13px 28px;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    width:100%;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .contact-submit:hover{ background:var(--accent-dark); transform:translateY(-1px); }
+  #form-success{
+    display:none;
+    background:#e7f8f0;
+    color:#0f9960;
+    border:1px solid #b9e8cf;
+    border-radius:8px;
+    padding:12px 16px;
+    font-size:13.5px;
+    margin-bottom:18px;
+    text-align:center;
+  }
+  #form-success.show{ display:block; }
+
+  /* ================================================================
+     AI Chat Widget — floating bubble, bottom-right
+     Canned-response demo (no live API key needed)
+     ================================================================ */
+  #chat-launcher{
+    position:fixed;
+    bottom:24px;
+    right:24px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:var(--dark);
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 8px 24px rgba(15,32,39,0.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:transform .2s ease;
+    z-index:9999;
+  }
+  #chat-launcher:hover{ transform:scale(1.06); }
+  #chat-launcher svg{ width:26px; height:26px; }
+
+  #chat-panel{
+    position:fixed;
+    bottom:98px;
+    right:24px;
+    width:340px;
+    max-width:calc(100vw - 32px);
+    height:460px;
+    max-height:calc(100vh - 140px);
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 16px 48px rgba(15,32,39,0.25);
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    z-index:9999;
+  }
+  #chat-panel.open{ display:flex; }
+
+  #chat-header{
+    background:var(--dark);
+    color:#fff;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  #chat-header .biz-name{ font-size:15px; font-weight:600; }
+  #chat-header .biz-sub{ font-size:11px; opacity:0.7; margin-top:2px; }
+  #chat-close{
+    background:none; border:none; color:#fff; opacity:0.7;
+    cursor:pointer; font-size:18px; line-height:1;
+  }
+  #chat-close:hover{ opacity:1; }
+
+  #chat-messages{
+    flex:1;
+    overflow-y:auto;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    background:#fafcfb;
+  }
+  .msg{
+    max-width:82%;
+    padding:9px 13px;
+    border-radius:14px;
+    font-size:13.5px;
+    line-height:1.45;
+  }
+  .msg.bot{
+    background:#fff;
+    border:1px solid var(--border);
+    align-self:flex-start;
+    border-bottom-left-radius:4px;
+  }
+  .msg.user{
+    background:var(--accent);
+    color:#fff;
+    align-self:flex-end;
+    border-bottom-right-radius:4px;
+  }
+  .msg.typing{
+    background:#fff;
+    border:1px solid var(--border);
+    align-self:flex-start;
+    border-bottom-left-radius:4px;
+    display:flex;
+    gap:4px;
+    padding:12px 14px;
+  }
+  .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--muted);
+    animation:bounce 1.2s infinite ease-in-out;
+  }
+  .dot:nth-child(2){ animation-delay:.15s; }
+  .dot:nth-child(3){ animation-delay:.3s; }
+  @keyframes bounce{
+    0%,60%,100%{ transform:translateY(0); opacity:.5; }
+    30%{ transform:translateY(-4px); opacity:1; }
+  }
+
+  #chat-input-row{
+    display:flex;
+    gap:8px;
+    padding:12px;
+    border-top:1px solid var(--border);
+    background:#fff;
+  }
+  #chat-input{
+    flex:1;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:9px 14px;
+    font-size:13.5px;
+    outline:none;
+    font-family:inherit;
+  }
+  #chat-input:focus{ border-color:var(--accent); }
+  #chat-send{
+    background:var(--accent);
+    border:none;
+    color:#fff;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  #chat-send:disabled{ opacity:0.5; cursor:default; }
+
+  /* ---------- Mobile layout: auto-looping horizontal rows ---------- */
+  @media (max-width:600px){
+    .stats-grid,
+    .services-grid,
+    .gallery-grid,
+    .testimonial-grid{
+      display:flex;
+      grid-template-columns:none;
+      overflow-x:auto;
+      overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;
+      padding-bottom:0;
+      margin:0 -18px;
+      padding-left:18px;
+      padding-right:18px;
+      /* hide the scrollbar track/thumb — this is an auto-playing loop, not a manual scrollbar UI */
+      scrollbar-width:none;
+      -ms-overflow-style:none;
+    }
+    .stats-grid::-webkit-scrollbar,
+    .services-grid::-webkit-scrollbar,
+    .gallery-grid::-webkit-scrollbar,
+    .testimonial-grid::-webkit-scrollbar{
+      display:none;
+      height:0;
+    }
+    .stats-grid > .reveal{
+      flex:0 0 auto;
+      width:150px;
+    }
+    .services-grid .service-card{
+      flex:0 0 auto;
+      width:220px;
+    }
+    .gallery-grid .gallery-item{
+      flex:0 0 auto;
+      width:240px;
+    }
+    .testimonial-grid .testimonial-card{
+      flex:0 0 auto;
+      width:260px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="leaf">&#127811;</span> Green Leaf Dental</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Our Clinic</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-shape shape-1" aria-hidden="true"></div>
+  <div class="hero-shape shape-2" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <span class="eyebrow reveal">Austin, Texas</span>
+    <h1 class="reveal" style="transition-delay:.08s">Green Leaf Dental</h1>
+    <p class="tagline reveal" style="transition-delay:.16s">Gentle, modern dental care for your whole family — right here in Austin.</p>
+    <div class="hero-actions reveal" style="transition-delay:.24s">
+      <a href="#contact" class="btn btn-primary">Book Appointment</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+  </div>
+  <a href="#stats" class="scroll-cue" aria-label="Scroll down">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="stats-bar" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-number" data-target="12" data-suffix="+">0</div>
+        <div class="stat-label">Years of Care</div>
+      </div>
+      <div class="reveal" style="transition-delay:.06s">
+        <div class="stat-number" data-target="4800" data-suffix="+">0</div>
+        <div class="stat-label">Happy Patients</div>
+      </div>
+      <div class="reveal" style="transition-delay:.12s">
+        <div class="stat-number" data-target="9500" data-suffix="+">0</div>
+        <div class="stat-label">Treatments Completed</div>
+      </div>
+      <div class="reveal" style="transition-delay:.18s">
+        <div class="stat-number" data-target="4.9" data-suffix="&#9733;">0</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <h2 class="section-title reveal">Our Services</h2>
+    <p class="section-sub reveal">Comprehensive dental care for every stage of your smile.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <h3>General Checkups</h3>
+        <p>Routine exams to keep your teeth and gums healthy year-round.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.06s">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M4 20L20 4"/></svg>
+        </div>
+        <h3>Teeth Cleaning</h3>
+        <p>Professional cleaning to remove plaque and keep your smile fresh.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.12s">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+        </div>
+        <h3>Whitening</h3>
+        <p>Brighten your smile safely with our in-clinic whitening treatments.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.18s">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Fillings</h3>
+        <p>Comfortable, tooth-colored fillings that restore and protect.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.24s">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        </div>
+        <h3>Emergency Dental Care</h3>
+        <p>Fast, same-day help when a dental problem can't wait.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.3s">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-2.5 0-4 2-4 4.5 0 2 1 3 1 5s-1 3-1 5c0 1.5 1 2.5 2 2.5s1.5-2 2-2 1.5 2 2.5 2 2-1 2-2.5c0-2-1-3-1-5s1-3 1-5c0-2.5-1.5-4.5-4.5-4.5z"/></svg>
+        </div>
+        <h3>Root Canal Therapy</h3>
+        <p>Relieve pain and save the natural tooth with gentle, modern root canal care.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.36s">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9l8-6 8 6v6l-8 6-8-6z"/><path d="M4 9l8 6 8-6"/><path d="M12 15v6"/></svg>
+        </div>
+        <h3>Crowns &amp; Bridges</h3>
+        <p>Durable, natural-looking restorations that rebuild damaged or missing teeth.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.42s">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18"/><path d="M3 14h18"/><path d="M6 10v4M10 10v4M14 10v4M18 10v4"/></svg>
+        </div>
+        <h3>Braces &amp; Orthodontics</h3>
+        <p>Straighten teeth at any age with braces options tailored to your smile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery" style="background:#fff;">
+  <div class="container">
+    <h2 class="section-title reveal">Our Clinic</h2>
+    <p class="section-sub reveal">A calm, modern space designed to put you at ease. Click a photo to take a closer look.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" data-full="https://images.unsplash.com/photo-1704455306251-b4634215d98f?w=1600&q=85&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?w=800&q=80&auto=format&fit=crop" alt="Green Leaf Dental clinic interior" loading="lazy">
+        <div class="gallery-caption">Reception &amp; Waiting Area</div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.08s" data-full="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1600&q=85&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80&auto=format&fit=crop" alt="Modern dental treatment chair" loading="lazy">
+        <div class="gallery-caption">Treatment Room</div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.16s" data-full="https://images.unsplash.com/photo-1704455306925-1401c3012117?w=1600&q=85&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1704455306925-1401c3012117?w=800&q=80&auto=format&fit=crop" alt="Bright, modern clinic interior" loading="lazy">
+        <div class="gallery-caption">Patient Lounge</div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.24s" data-full="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?w=1600&q=85&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?w=800&q=80&auto=format&fit=crop" alt="Sterile dental equipment and tools" loading="lazy">
+        <div class="gallery-caption">Sterilization &amp; Equipment</div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.32s" data-full="https://images.unsplash.com/photo-1611504662471-2c1bf5b4be84?w=1600&q=85&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1611504662471-2c1bf5b4be84?w=800&q=80&auto=format&fit=crop" alt="Green Leaf Dental clinic exterior" loading="lazy">
+        <div class="gallery-caption">Clinic Exterior</div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:.4s" data-full="https://images.unsplash.com/photo-1758205308181-d52b41e00cef?w=1600&q=85&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1758205308181-d52b41e00cef?w=800&q=80&auto=format&fit=crop" alt="Modern dental examination room" loading="lazy">
+        <div class="gallery-caption">Exam Room</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <h2 class="section-title reveal">What Patients Say</h2>
+    <div class="testimonial-grid" style="margin-top:24px;">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-top">
+          <div class="avatar">AK</div>
+          <div>
+            <div class="author">Ayesha K.</div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+        </div>
+        <p class="quote">"Friendly staff and a very clean clinic. My cleaning appointment was quick and painless — highly recommend for anyone in Austin."</p>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.08s">
+        <div class="testimonial-top">
+          <div class="avatar">BS</div>
+          <div>
+            <div class="author">Bilal S.</div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+        </div>
+        <p class="quote">"Had a dental emergency on a weekend and they still managed to see me quickly. Really grateful for the care I received."</p>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.16s">
+        <div class="testimonial-top">
+          <div class="avatar">SR</div>
+          <div>
+            <div class="author">Sana R.</div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          </div>
+        </div>
+        <p class="quote">"Great whitening results after just one session. The team explained everything clearly before starting."</p>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.24s">
+        <div class="testimonial-top">
+          <div class="avatar">OF</div>
+          <div>
+            <div class="author">Omar F.</div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+        </div>
+        <p class="quote">"Booked online, got a call back the same day, and the root canal was totally painless. Best dental experience I've had."</p>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.32s">
+        <div class="testimonial-top">
+          <div class="avatar">MT</div>
+          <div>
+            <div class="author">Maria T.</div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+        </div>
+        <p class="quote">"My kids actually look forward to their checkups now. The staff is so patient and gentle with them every visit."</p>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.4s">
+        <div class="testimonial-top">
+          <div class="avatar">DK</div>
+          <div>
+            <div class="author">David K.</div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          </div>
+        </div>
+        <p class="quote">"Got my crown done here and it fits perfectly. Straightforward pricing and no surprises, which I really appreciated."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-photo reveal">
+      <img src="https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=900&q=80&auto=format&fit=crop" alt="Dentist providing attentive patient care at Green Leaf Dental" loading="lazy">
+    </div>
+    <div class="about-text reveal" style="transition-delay:.1s">
+      <h2 class="section-title">About Us</h2>
+      <p>Green Leaf Dental has been a trusted name in Austin, Texas, offering warm, patient-first dental care in a calm, modern setting. Our team takes the time to explain every step, so you always know what to expect.</p>
+      <p>Whether you need a routine checkup or urgent care, we're proud to be the neighborhood clinic families rely on and recommend to their friends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / BOOKING ============ -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <h2 class="section-title reveal">Book an Appointment</h2>
+    <p class="section-sub reveal">Fill in your details and our team will call you back to confirm a time.</p>
+    <div class="contact-wrap reveal">
+      <div id="form-success">Thanks! We've received your request and will call you shortly to confirm your appointment.</div>
+      <form id="booking-form">
+        <div class="form-row">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-row">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(512) 555-0142" required>
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us what you need, or a preferred day/time"></textarea>
+        </div>
+        <button type="submit" class="contact-submit">Request Appointment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Hours</h3>
+        <p>Mon – Sat: 9:00 AM – 7:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+      <div>
+        <h3>Location</h3>
+        <p>Austin, Texas, USA</p>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3H13.5V8.5c0-.9.3-1.5 1.6-1.5H16.5V4.3C16.2 4.2 15.2 4 14 4c-2.4 0-4 1.5-4 4.2V10.5H7.5v3H10V21h3.5z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.7 1-.1.1-.3.2-.5.1-.2-.1-1.1-.4-2-1.3-.8-.7-1.3-1.6-1.4-1.8-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Green Leaf Dental. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" class="lightbox">
+  <button id="lightbox-close" class="lightbox-close" aria-label="Close">&#10005;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ============ AI CHAT WIDGET ============ -->
+<button id="chat-launcher" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</button>
+
+<div id="chat-panel">
+  <div id="chat-header">
+    <div>
+      <div class="biz-name" id="biz-name-label">Green Leaf Dental</div>
+      <div class="biz-sub">Usually replies in a few seconds</div>
+    </div>
+    <button id="chat-close" aria-label="Close chat">&#10005;</button>
+  </div>
+  <div id="chat-messages"></div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Ask a question..." autocomplete="off">
+    <button id="chat-send" aria-label="Send">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+document.getElementById('booking-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('form-success').classList.add('show');
+  this.reset();
+});
+
+/* ============================================================
+   Nav shrink/shadow on scroll
+   ============================================================ */
+const siteNav = document.querySelector('.site-nav');
+window.addEventListener('scroll', () => {
+  siteNav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ============================================================
+   Mobile nav toggle (hamburger menu)
+   ============================================================ */
+const navToggle = document.getElementById('nav-toggle');
+const navLinksList = document.getElementById('nav-links');
+
+function closeMobileNav(){
+  navLinksList.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+}
+
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinksList.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+});
+navLinksList.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', closeMobileNav);
+});
+document.addEventListener('click', (e) => {
+  if(navLinksList.classList.contains('open') && !navLinksList.contains(e.target) && !navToggle.contains(e.target)){
+    closeMobileNav();
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') closeMobileNav();
+});
+
+/* ============================================================
+   Scroll-reveal animations (respects prefers-reduced-motion)
+   ============================================================ */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+
+if(prefersReducedMotion){
+  revealEls.forEach(el => el.classList.add('in-view'));
+} else {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+}
+
+/* ============================================================
+   Animated stat counters
+   ============================================================ */
+function animateCounter(el){
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const isDecimal = target % 1 !== 0;
+  const duration = 1400;
+  const start = performance.now();
+  function tick(now){
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = target * eased;
+    el.textContent = (isDecimal ? value.toFixed(1) : Math.round(value)) + suffix;
+    if(progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const statEls = document.querySelectorAll('.stat-number');
+if(prefersReducedMotion){
+  statEls.forEach(el => { el.textContent = el.dataset.target + (el.dataset.suffix || ''); });
+} else {
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        animateCounter(entry.target);
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  statEls.forEach(el => statObserver.observe(el));
+}
+
+/* ============================================================
+   Gallery lightbox
+   ============================================================ */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+}
+
+document.querySelector('.gallery-grid').addEventListener('click', (e) => {
+  const item = e.target.closest('.gallery-item');
+  if(!item) return;
+  lightboxImg.src = item.dataset.full;
+  lightboxImg.alt = item.querySelector('img').alt;
+  lightbox.classList.add('open');
+});
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
+
+/* ============================================================
+   Mobile auto-scrolling rows (stats, services, gallery, reviews)
+   No content duplication — just continuously scrolls back and forth
+   between the start and end of the row, pausing while the visitor is
+   actively touching/scrolling it. Checks the media query every frame,
+   so it automatically does nothing at desktop/tablet widths and reacts
+   correctly if the window is resized.
+   ============================================================ */
+function setupAutoScrollLoop(track, pixelsPerFrame){
+  if(!track) return;
+  let direction = 1;
+  let paused = false;
+  let resumeTimer = null;
+  // Track position ourselves — reading el.scrollLeft back each frame rounds
+  // to an integer, so sub-1px increments would never accumulate otherwise.
+  let pos = track.scrollLeft;
+  let userScrolled = false;
+
+  function pause(){
+    paused = true;
+    clearTimeout(resumeTimer);
+  }
+  function resumeSoon(){
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      pos = track.scrollLeft;
+      userScrolled = false;
+      paused = false;
+    }, 2200);
+  }
+
+  track.addEventListener('pointerdown', pause);
+  track.addEventListener('pointerup', resumeSoon);
+  track.addEventListener('pointercancel', resumeSoon);
+  track.addEventListener('mouseenter', pause);
+  track.addEventListener('mouseleave', resumeSoon);
+  track.addEventListener('touchstart', pause, { passive: true });
+  track.addEventListener('touchend', resumeSoon, { passive: true });
+  track.addEventListener('scroll', () => { if(paused) userScrolled = true; }, { passive: true });
+
+  function frame(){
+    if(!paused && window.matchMedia('(max-width:600px)').matches){
+      const max = track.scrollWidth - track.clientWidth;
+      if(max > 0){
+        if(userScrolled){ pos = track.scrollLeft; userScrolled = false; }
+        pos += pixelsPerFrame * direction;
+        if(pos >= max){
+          pos = max;
+          direction = -1;
+        } else if(pos <= 0){
+          pos = 0;
+          direction = 1;
+        }
+        track.scrollLeft = pos;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+if(!prefersReducedMotion){
+  setupAutoScrollLoop(document.querySelector('.stats-grid'), 0.4);
+  setupAutoScrollLoop(document.querySelector('.services-grid'), 0.5);
+  setupAutoScrollLoop(document.querySelector('.gallery-grid'), 0.5);
+  setupAutoScrollLoop(document.querySelector('.testimonial-grid'), 0.5);
+}
+
+/* ============================================================
+   CONFIG — business facts the canned-response bot draws from.
+   ============================================================ */
+const CONFIG = {
+  businessName: "Green Leaf Dental",
+  greeting: "Hi! I'm Green Leaf Dental's assistant. Ask me about our services, hours, or booking an appointment.",
+  facts: {
+    services: "We offer general checkups, teeth cleaning, whitening, fillings, emergency dental care, root canal therapy, crowns & bridges, and braces & orthodontics.",
+    hours: "We're open Monday to Saturday, 9am to 7pm. We're closed on Sundays.",
+    location: "You'll find us in Austin, Texas.",
+    booking: "You can call us or leave your phone number here in the contact form, and our staff will call you back within the day to confirm a time.",
+    newPatient: "New patients are always welcome, and your first consultation is free!",
+    emergency: "For urgent dental problems, we offer same-day emergency care — just call us or use the booking form and mention it's urgent.",
+    greeting: "Hi there! Great to hear from you. I can help with our services, hours, or booking an appointment — what would you like to know?",
+    closing: "You're very welcome! Feel free to reach out anytime, and we'd love to see you for your next appointment."
+  }
+};
+
+/* Keyword -> response mapping, checked in order */
+const CANNED_RESPONSES = [
+  { keywords: ["emergency", "urgent", "pain", "broke", "broken", "hurts"], key: "emergency" },
+  { keywords: ["new patient", "first time", "first visit", "consultation", "free"], key: "newPatient" },
+  { keywords: ["book", "appointment", "schedule", "reserve"], key: "booking" },
+  { keywords: ["hour", "open", "close", "time", "sunday", "saturday"], key: "hours" },
+  { keywords: ["where", "location", "address", "austin", "texas", "direction"], key: "location" },
+  { keywords: ["service", "checkup", "clean", "whiten", "filling", "cavity", "treatment", "offer", "do you", "root canal", "crown", "bridge", "brace", "orthodont"], key: "services" }
+];
+
+/* Greetings/small talk and closings use word-boundary matching (not plain
+   .includes) so short words like "hi" don't false-match inside words like
+   "this" or "white". */
+const GREETING_PATTERN = /\b(hi|hello|hey|yo|greetings|good morning|good afternoon|good evening|how are you|what'?s up)\b/;
+const CLOSING_PATTERN = /\b(thanks|thank you|thx|bye|goodbye|see ya|see you|that'?s all)\b/;
+
+function getCannedReply(userText){
+  const t = userText.toLowerCase();
+  for(const rule of CANNED_RESPONSES){
+    if(rule.keywords.some(k => t.includes(k))){
+      return CONFIG.facts[rule.key];
+    }
+  }
+  if(GREETING_PATTERN.test(t)) return CONFIG.facts.greeting;
+  if(CLOSING_PATTERN.test(t)) return CONFIG.facts.closing;
+  return "I don't have that on hand, but I'll have our team follow up with you shortly — could you leave your phone number or email in the contact form below?";
+}
+
+document.getElementById('biz-name-label').textContent = CONFIG.businessName;
+
+const launcher   = document.getElementById('chat-launcher');
+const panel      = document.getElementById('chat-panel');
+const closeBtn   = document.getElementById('chat-close');
+const messages   = document.getElementById('chat-messages');
+const input      = document.getElementById('chat-input');
+const sendBtn    = document.getElementById('chat-send');
+
+let greeted = false;
+
+function addMessage(role, text){
+  const el = document.createElement('div');
+  el.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+  el.textContent = text;
+  messages.appendChild(el);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function showTyping(){
+  const el = document.createElement('div');
+  el.className = 'msg typing';
+  el.id = 'typing-indicator';
+  el.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+  messages.appendChild(el);
+  messages.scrollTop = messages.scrollHeight;
+}
+function hideTyping(){
+  const el = document.getElementById('typing-indicator');
+  if(el) el.remove();
+}
+
+launcher.addEventListener('click', () => {
+  panel.classList.add('open');
+  if(!greeted){
+    addMessage('bot', CONFIG.greeting);
+    greeted = true;
+  }
+  input.focus();
+});
+closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+function sendMessage(){
+  const text = input.value.trim();
+  if(!text) return;
+  addMessage('user', text);
+  input.value = '';
+  sendBtn.disabled = true;
+  showTyping();
+
+  // Simulated thinking delay, then a keyword-matched canned reply.
+  // This demo runs entirely client-side — no API key required.
+  setTimeout(() => {
+    const reply = getCannedReply(text);
+    hideTyping();
+    addMessage('bot', reply);
+    sendBtn.disabled = false;
+    input.focus();
+  }, 600 + Math.random() * 500);
+}
+
+sendBtn.addEventListener('click', sendMessage);
+input.addEventListener('keydown', e => { if(e.key === 'Enter') sendMessage(); });
+</script>
+</body>
+</html>
